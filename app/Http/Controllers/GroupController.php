@@ -62,10 +62,11 @@ class GroupController extends Controller
 
         /** @var int[] $parentGroupIdsToExclude */
         $parentGroupIdsToExclude = $request->validated('exclude_parent_group_id');
-        if (isset($event->parentEvent) && count($parentGroupIdsToExclude) > 0) {
+        $parentEvent = $event->parentEvent;
+        if (isset($parentEvent) && count($parentGroupIdsToExclude) > 0) {
             $bookings = $bookings
                 ->filter(fn (Booking $booking) => (
-                    !in_array($booking->getGroup($event->parentEvent)?->id, $parentGroupIdsToExclude, true)
+                    !in_array($booking->getGroup($parentEvent)?->id, $parentGroupIdsToExclude, true)
                 ));
         }
 

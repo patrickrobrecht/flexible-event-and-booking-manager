@@ -51,6 +51,9 @@ class EventSeries extends Model
         'visibility',
     ];
 
+    /**
+     * @return HasMany<Event, $this>
+     */
     public function events(): HasMany
     {
         return $this->hasMany(Event::class, 'event_series_id')

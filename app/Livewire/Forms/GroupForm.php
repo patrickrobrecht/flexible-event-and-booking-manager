@@ -25,8 +25,10 @@ class GroupForm extends Form
         if (!isset($this->group)) {
             return false;
         }
-        $validated = $this->validateGroupForEvent($this->group->event);
-        return $this->group->fill($validated)->save();
+
+        $group = $this->group;
+        $validated = $this->validateGroupForEvent($group->event);
+        return $group->fill($validated)->save();
     }
 
     /**

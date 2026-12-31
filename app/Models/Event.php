@@ -97,11 +97,17 @@ class Event extends Model
         return $this->belongsTo(EventSeries::class, 'event_series_id');
     }
 
+    /**
+     * @return BelongsTo<self, $this>
+     */
     public function parentEvent(): BelongsTo
     {
         return $this->belongsTo(__CLASS__, 'parent_event_id');
     }
 
+    /**
+     * @return HasMany<self, $this>
+     */
     public function subEvents(): HasMany
     {
         return $this->hasMany(__CLASS__, 'parent_event_id')
